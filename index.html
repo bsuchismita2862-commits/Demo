@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Promise Day Surprise</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background: black;
+  color: white;
+  transition: 1s;
+}
+
+#content {
+  margin-top: 20%;
+  padding: 20px;
+}
+
+button {
+  padding: 10px 20px;
+  margin: 8px;
+  font-size: 16px;
+  border: none;
+  border-radius: 25px;
+  background: #ff4d6d;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #ff1e4d;
+}
+
+.message {
+  margin-top: 20px;
+  font-size: 18px;
+  min-height: 60px;
+}
+</style>
+</head>
+<body>
+
+<div id="content">
+  <h2>I have something serious to tell you...</h2>
+  <p>You are not allowed to react until I say NOW.</p>
+  <button onclick="startCountdown()">Start</button>
+</div>
+
+
+
+<script>
+
+function startCountdown() {
+  let count = 5;
+  document.getElementById("content").innerHTML = "<h1 id='count'>" + count + "</h1>";
+
+  let interval = setInterval(() => {
+    count--;
+    document.getElementById("count").innerText = count;
+
+    if (count === 0) {
+      clearInterval(interval);
+      showReview();
+    }
+  }, 1000);
+}
+
+function showReview() {
+  document.getElementById("content").innerHTML = `
+    <h1>RELATIONSHIP STATUS: UNDER REVIEW</h1>
+    <p>Due to long distance complications, this relationship is being evaluated.</p>
+    <button onclick="finalDecision()">Check Final Decision</button>
+  `;
+}
+
+function finalDecision() {
+  document.body.style.background = "#af4dff";
+
+  document.getElementById("content").innerHTML = `
+    <h1>FINAL DECISION: STAYING FOREVER </h1>
+    <h3>NOW you can react </h3>
+    <p>Unlock your Promise Vault.</p>
+
+    <button onclick="showMessage('miss')">Open When You Miss Me</button>
+    <button onclick="showMessage('fight')">Open When We Fight</button>
+    <button onclick="showMessage('alone')">Open When You Feel Alone</button>
+    <button onclick="showMessage('doubt')">Open When You Doubt Us</button>
+    <button onclick="showMessage('motivation')">Open When You Need Motivation</button>
+
+    <div id="messageBox" class="message"></div>
+    <br>
+    <button id="nextBtn" style="display:none;" onclick="goToFinal()">Next </button>
+  `;
+
+  document.getElementById("music").play();
+}
+
+function showMessage(type) {
+
+  let messages = {
+    miss: "Akhi band . Imagine mu tumaku jor se hug karuchi. Distance ama bhal paibaku atkei paribani",
+    fight: "Ame duijana kebe opposite side re nuha. Sabubele “ame vs problem”. Mu promise karuchi, chhadi jiba badalare mu sabu thik kariba pain try karibi.",
+    alone: "Tume kebebi eka nuha. Kouthi na kouthi mu tuma bisayare bhabuchi, tumara pain bhagwan nka agare pray  karuchi .",
+    doubt: "Mo bhal paiha kebe change habani tuma pain jete Distance badhile bhi mora bhal paiba change habani mu tumaku paiba pain pura jiban wait kariaku raji.",
+    motivation: "Mu tumara upare nija thu bhi adhika biswas karuchi . tume mo pain sabu kichi kari pariba. all the best dhana tama life re kie thau na thau mu sabu bele thia heithibi .."
+  };
+
+  document.getElementById("messageBox").innerText = messages[type];
+
+  document.getElementById("nextBtn").style.display = "inline-block";
+}
+
+function goToFinal() {
+  document.body.style.background = "#000";
+
+  document.getElementById("content").innerHTML = `
+    <h1 style="color:#ff4d6d;">Happy Promise Day My Love </h1>
+    <p style="font-size:20px;">jete bhi distance hau mu sabu bele tumara heiki rahibi .</p>
+    <h2>I promise </h2>
+  `;
+}
+
+</script>
+
+</body>
+</html>
